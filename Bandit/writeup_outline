@@ -6,7 +6,7 @@ Notes, methodology, and challenge solutions.
 
 ## Level access
 
-ssh -p 2220 banditn@13.63.111.222
+ssh -p2220 banditn@13.63.111.222
 Password:
 
 ## Level Summary
