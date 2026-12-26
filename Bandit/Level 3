@@ -1,0 +1,38 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 3
+
+## Level access
+
+ssh -p2220 bandit3@13.63.111.222
+Password:7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME
+
+## Level Summary
+The password for the next level is stored in a hidden file in the inhere directory.
+
+## Reconnaissance
+Doing the usual listing of the file contents won't be sufficient to find the password-containing file:
+
+bandit3@bandit:~$ ls
+inhere
+bandit3@bandit:~$ cd ./inhere
+bandit3@bandit:~/inhere$ ls
+bandit3@bandit:~/inhere$ 
+
+Instead, we must use the "-a" operator to list all the hidden files.
+
+bandit3@bandit:~/inhere$ ls -a
+.  ..  ...Hiding-From-You
+
+Now, we can inspect the contents:
+
+bandit3@bandit:~/inhere$ cat ./...Hiding-From-You
+xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq
+
+## Solution
+PASSWORD: xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq
+
+## SOLUTION PASSWORD
+The password to the next level
