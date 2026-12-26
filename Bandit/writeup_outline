@@ -1,0 +1,22 @@
+# Pen Test & CTF Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level
+
+## Level access
+
+ssh -p 2220 banditn@13.63.111.222
+Password:
+
+## Level Summary
+Brief overview of the target and exploit path.
+
+## Reconnaissance
+Key ports, services, and findings.
+
+## Solution
+Step-by-step reasoning and verification.
+
+## SOLUTION PASSWORD
+The password to the next level
