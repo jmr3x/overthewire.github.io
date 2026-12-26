@@ -2,21 +2,28 @@
 
 Notes, methodology, and challenge solutions.
 
-## Level
+## Level 1
 
 ## Level access
 
-ssh -p 2220 banditn@13.63.111.222
-Password:
+ssh -p 2220 bandit1@13.63.111.222
+Password:6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR
 
 ## Level Summary
-Brief overview of the target and exploit path.
+The password for the next level is stored in a file called - located in the home directory
 
 ## Reconnaissance
-Key ports, services, and findings.
+As usual, start by listing out the contents of the user's home folder.
+
+bandit1@bandit:~$ ls
+-
+
+Since the file is a "-", you need to use "./" file directory to read the contents. Otherwise the shell will hang up expecting user input.
 
 ## Solution
-Step-by-step reasoning and verification.
+
+bandit1@bandit:~$ cat ./-
+PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
 
 ## SOLUTION PASSWORD
-The password to the next level
+PASSWORD: PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
