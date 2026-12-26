@@ -1,0 +1,30 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level
+
+## Level access
+
+ssh -p2220 bandit2@13.63.111.222
+Password:PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
+
+## Level Summary
+The password for the next level is stored in a file called --spaces in this filename-- located in the home directory
+
+## Reconnaissance
+Start by listing out contents of the path.
+
+bandit2@bandit:~$ ls
+--spaces in this filename--
+
+Inspecting the contents of a file with a filename containing spaces using something like "cat ./--spaces in the..." will result in not being able to find the file. 
+
+## Solution
+Instead of the usual syntax, you must enclose the file name in quotes to read the contents.
+
+bandit2@bandit:~$ cat ./"--spaces in this filename--"
+7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME
+
+## SOLUTION PASSWORD
+PASSWORD: 7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME
