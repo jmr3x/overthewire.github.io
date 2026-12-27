@@ -7,7 +7,7 @@ Notes, methodology, and challenge solutions.
 ## Level access
 
 ssh -p 2220 bandit1@13.63.111.222
-Password:6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR
+Password:6y2kwnwK6...
 
 ## Level Summary
 The password for the next level is stored in a file called - located in the home directory
@@ -23,7 +23,7 @@ Since the file is a "-", you need to use "./" file directory to read the content
 ## Solution
 
 bandit1@bandit:~$ cat ./-
-PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
+PK8fYLZg2hn...
 
 ## SOLUTION PASSWORD
-PASSWORD: PK8fYLZg2hnHSz83plBL1iEPKdD3QToB
+PASSWORD: PK8fYLZg2hnHS...
