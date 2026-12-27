@@ -1,0 +1,41 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 5
+
+## Level access
+
+ssh -p2220 bandit5@13.63.111.222
+Password:6C7h9GD8M6a...
+
+## Level Summary
+The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:
+
+    human-readable
+    1033 bytes in size
+    not executable
+
+## Reconnaissance
+Start with the usual content listing:
+
+bandit5@bandit:~$ ls
+inhere
+bandit5@bandit:~$ cd ./inhere
+bandit5@bandit:~/inhere$ ls
+maybehere00  maybehere03  maybehere06  maybehere09  maybehere12  maybehere15  maybehere18
+maybehere01  maybehere04  maybehere07  maybehere10  maybehere13  maybehere16  maybehere19
+maybehere02  maybehere05  maybehere08  maybehere11  maybehere14  maybehere17
+
+Clearly, there are even more files here than the previous level. So, manually checking each would be cumbersome. Instead, we can rely on the 'find' command to search for a file with the properties listed above.
+
+bandit5@bandit:~$ find ./inhere -type f -size 1033c ! -executable -exec file {} + | grep 'ASCII text'
+./inhere/maybehere07/.file2: ASCII text, with very long lines (1000)
+
+## Solution
+
+bandit5@bandit:~$ cat ./inhere/maybehere07/.file2
+pXa26xhMWaC2...
+
+## SOLUTION PASSWORD
+PASSWORD: pXa26xhMWaC2...
