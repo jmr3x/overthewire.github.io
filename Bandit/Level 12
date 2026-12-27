@@ -1,0 +1,122 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 12
+
+## Level access
+
+ssh -p2220 bandit12@13.63.111.222
+Password:GROozWPO8Q...
+
+## Level Summary
+The password for the next level is stored in the file data.txt, which is a hexdump of a file that has been repeatedly compressed. For this level it may be useful to create a directory under /tmp in which you can work. Use mkdir with a hard to guess directory name. Or better, use the command “mktemp -d”. Then copy the datafile using cp, and rename it using mv (read the manpages!)
+
+## Reconnaissance
+Starting with the usual inspections we get: 
+
+bandit12@bandit:~$ ls
+data.txt
+bandit12@bandit:~$ cat data.txt
+00000000: 1f8b 0808 0106 de6a 0203 6461 7461 322e  .......j..data2.
+00000010: 6269 6e00 0144 02bb fd42 5a68 3931 4159  bin..D...BZh91AY
+00000020: 2653 59a8 daa2 ec00 0018 7fff ffeb d7ea  &SY.............
+00000030: fffd ffdb bfd2 fbff bdff edfb af1e dfa7  ................
+00000040: bffb fd77 3f9c 33eb e1fe ffff b001 3b56  ...w?.3.......;V
+.
+.
+.
+
+As is made clear by the level summary, we are dealing with a hex dump. Let's start by making a temporary directory to work in:
+
+bandit12@bandit:~$ mkdir /tmp/jmr3x
+
+Then, copy the original data file to the new working directory:
+
+bandit12@bandit:~$ cp data.txt /tmp/jmr3x/working_data.txt
+bandit12@bandit:~$ cd /tmp/jmr3x
+bandit12@bandit:/tmp/jmr3x$ ls
+working_data.txt
+
+## Solution
+Step-by-step reasoning and verification.
+
+Since we know the file is a hash dump, let's first convert it to binary:
+
+bandit12@bandit:/tmp/jmr3x$ xxd -r working_data.txt > layer
+bandit12@bandit:/tmp/jmr3x$ ls
+layer  working_data.txt
+
+Then, let's run it to determine format:
+
+bandit12@bandit:/tmp/jmr3x$ file recovered
+recovered: gzip compressed data, was "data2.bin", last modified: Sun Oct 25 13:37:05 2026, max compression, from Unix, original size modulo 2^32 580
+
+We can see that the data was compressed with gzip, so let's decompress one layer at a time: 
+
+bandit12@bandit:/tmp/jmr3x$ gzip -dc layer > next
+bandit12@bandit:/tmp/jmr3x$ file next
+next: bzip2 compressed data, block size = 900k
+
+And again:, this time decompressing from bzip2:
+
+bandit12@bandit:/tmp/jmr3x$ bzip2 -d next
+bzip2: Can't guess original name for next -- using next.out
+bandit12@bandit:/tmp/jmr3x$ ls
+again  layer  next.out  recovered.gz  working_data.txt
+
+bandit12@bandit:/tmp/jmr3x$ file next.out
+next.out: gzip compressed data, was "data4.bin", last modified: Sun Oct 25 13:37:05 2026, max compression, from Unix, original size modulo 2^32 20480
+
+We return to using gzip:
+
+bandit12@bandit:/tmp/jmr3x$ gzip -dc next.out > again
+bandit12@bandit:/tmp/jmr3x$ ls
+again  layer  next.out  recovered.gz  working_data.txt
+bandit12@bandit:/tmp/jmr3x$ file again
+again: POSIX tar archive (GNU)
+
+Now we see that we are dealing with a tar compressions. Let's uncompress the tar file:
+
+bandit12@bandit:/tmp/jmr3x$ tar -xf again
+bandit12@bandit:/tmp/jmr3x$ ls
+again  data5.bin  layer  next.out  recovered.gz  working_data.txt
+bandit12@bandit:/tmp/jmr3x$ file data5.bin
+data5.bin: POSIX tar archive (GNU)
+bandit12@bandit:/tmp/jmr3x$ tar -xf data5.bin
+bandit12@bandit:/tmp/jmr3x$ ls
+again  data5.bin  data6.bin  layer  next.out  recovered.gz  working_data.txt
+bandit12@bandit:/tmp/jmr3x$ file data6.bin
+data6.bin: bzip2 compressed data, block size = 900k
+
+We are back to a bzip2:
+
+bandit12@bandit:/tmp/jmr3x$ bzip2 -d data6.bin
+bzip2: Can't guess original name for data6.bin -- using data6.bin.out
+bandit12@bandit:/tmp/jmr3x$ ls
+again  data5.bin  data6.bin.out  layer  next.out  recovered.gz  working_data.txt
+bandit12@bandit:/tmp/jmr3x$ file data6.bin.out
+data6.bin.out: POSIX tar archive (GNU)
+
+And now back to tar:
+
+bandit12@bandit:/tmp/jmr3x$ tar -xf data6.bin.out
+bandit12@bandit:/tmp/jmr3x$ ls
+again  data5.bin  data6.bin.out  data8.bin  layer  next.out  recovered.gz  working_data.txt
+bandit12@bandit:/tmp/jmr3x$ file data8.bin
+data8.bin: gzip compressed data, was "data9.bin", last modified: Sun Oct 25 13:37:05 2026, max compression, from Unix, original size modulo 2^32 49
+
+And back to gzip for the final decompression!!!:
+
+bandit12@bandit:/tmp/jmr3x$ gzip -dc data8.bin > maybe_the_end
+bandit12@bandit:/tmp/jmr3x$ ls
+again      data6.bin.out  layer          next.out      working_data.txt
+data5.bin  data8.bin      maybe_the_end  recovered.gz
+bandit12@bandit:/tmp/jmr3x$ file maybe_the_end
+maybe_the_end: ASCII text
+bandit12@bandit:/tmp/jmr3x$ cat maybe_the_end
+The password is qQYQiHOBPR8z...
+
+
+## SOLUTION PASSWORD
+PASSWORD: qQYQiHOBPR8z...
