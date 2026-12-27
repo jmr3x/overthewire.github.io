@@ -1,0 +1,32 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 11
+
+## Level access
+
+ssh -p2220 bandit11@13.63.111.222
+Password:pYfOY6HwUsDj5rL9UvyhU7MCmv8vN5Ro
+
+## Level Summary
+The password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions
+
+## Reconnaissance
+We start with our standard investigating steps:
+
+bandit11@bandit:~$ ls
+data.txt
+bandit11@bandit:~$ cat data.txt
+Gur cnffjbeq vf TEBbmJCB8DlA0zTewHxVQ0JPLxMvDkeA
+
+Since we know that this is one of the least secure encryption methods (ROT13), we can be lazy and use a ROT13 decryption site like https://cryptii.com/pipes/rot13-decoder/
+
+## Solution
+
+Using the site above we get:
+
+The password is GROozWPO8Q...
+
+## SOLUTION PASSWORD
+PASSWORD: GROozWPO8Q...
