@@ -1,0 +1,50 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 6
+
+## Level access
+
+ssh -p2220 bandit6@13.63.111.222
+Password:pXa26xhMW...
+
+## Level Summary
+The password for the next level is stored somewhere on the server and has all of the following properties:
+
+    owned by user bandit7
+    owned by group bandit6
+    33 bytes in size
+
+## Reconnaissance
+Similar to Level 5, we will be using 'find' along with commands to limit the search results to those files and folders owned by the group bandit6 AND the user bandit7.
+
+To start, run the find command:
+
+find / -group bandit6 -user bandit7 -perm /444
+
+The result is a long list of directories owned by the specified group and user along with permission levels indicated:
+
+bandit6@bandit:~$ find / -group bandit6 -user bandit7 -perm /444
+find: ‘/snap’: Permission denied
+find: ‘/sys/kernel/tracing’: Permission denied
+find: ‘/sys/kernel/debug’: Permission denied
+find: ‘/sys/fs/pstore’: Permission denied
+.
+.
+.
+
+However, among all of these permission denials, exactly one path sticks out:
+
+/var/lib/dpkg/info/bandit7.password
+
+Naturally, we simply have to investigate the contents of the file to get the password to level 7
+
+## Solution
+
+cd ./var/lib/dpkg/info/bandit7.password
+cat ./bandit7.password
+Bmnnvf82Kz...
+
+## SOLUTION PASSWORD
+PASSWORD: Bmnnvf82...
