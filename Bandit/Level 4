@@ -1,0 +1,45 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 4
+
+## Level access
+
+ssh -p2220 bandit4@13.63.111.222
+Password:xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq
+
+## Level Summary
+The password for the next level is stored in the only human-readable file in the inhere directory. Tip: if your terminal is messed up, try the “reset” command.
+
+## Reconnaissance
+Start by investigating the contents of the directory:
+
+bandit4@bandit:~$ ls
+inhere
+bandit4@bandit:~$ cd ./inhere
+bandit4@bandit:~/inhere$ ls
+-file00  -file01  -file02  -file03  -file04  -file05  -file06  -file07  -file08  -file09
+
+There are quite a few files, and there is no reason to inspect each file one by one. Instead, we can use the "find" to search contents.
+
+bandit4@bandit:~/inhere$ find . -type f -exec file --mime-type {} + | grep -E ':[[:space:]]*text/'
+./-file09: text/plain
+./-file02: text/plain
+./-file07: text/plain
+
+'.' indicates current directory
+'-type f' restricts to regular files (skipping things like "notes.txt")
+'-exec file --mime-type {} +' runs 'file' on matches in batches instead of one at a time
+'|' passes the first part of the command into the grep command
+'grep -E ':[[:space:]]*text/'' keeps on "text", i.e. human-readable, types
+
+Now, we have a significantly reduced set to inspect, so let's choose one.
+
+## Solution
+
+bandit4@bandit:~/inhere$ cat ./-file07
+6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG
+
+## SOLUTION PASSWORD
+PASSWORD: 6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG
