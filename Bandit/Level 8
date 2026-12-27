@@ -1,0 +1,38 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 8
+
+## Level access
+
+ssh -p2220 bandit8@13.63.111.222
+Password:VR1ljMayciF...
+
+## Level Summary
+The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+
+## Reconnaissance
+Starting with the typical listing contents and inspecting their contents we get:
+
+bandit8@bandit:~$ ls
+data.txt
+bandit8@bandit:~$ cat data.txt
+D2kVzeYzDTiYvc5MAar8s6lhio9hVlhj
+j05JStSDeBNI9RYDAkm9CKqfhcvoVj2W
+D2kVzeYzDTiYvc5MAar8s6lhio9hVlhj
+Brwn4ncMgea7KUpN62G6Vc9e9UWkeslj
+j05JStSDeBNI9RYDAkm9CKqfhcvoVj2W
+.
+.
+.
+
+We are looking for the one unique password among the many listed in the text file. To do this we can use the "sort" command along with the "uniq -u" modifier:
+
+## Solution
+
+bandit8@bandit:~$ sort data.txt | uniq -u
+EjmOSvuAu7sG...
+
+## SOLUTION PASSWORD
+PASSWORD: EjmOSvuAu7s...
