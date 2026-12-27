@@ -1,0 +1,40 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 7
+
+## Level access
+
+ssh -p2220 bandit7@13.63.111.222
+Password:Bmnnvf82K...
+
+## Level Summary
+The password for the next level is stored in the file data.txt next to the word millionth
+
+## Reconnaissance
+Starting in the usual way by listing contents and investigating the found contents we get:
+
+bandit7@bandit:~$ ls
+data.txt
+bandit7@bandit:~$ cat data.txt
+longhand	nW3wqwr9Gz9QmQ7FGJdJinb6hnBSADR1
+emancipation	4ATIWSH3IKhMJenTl6tcdAnEQCqsDRJg
+damson's	IWMOM71xD0osTLm4duVunnBDU6047UaF
+deviants	hv2WJvHQWDLw4LmPgJlGHyuCj0Cds1hG
+Magoo's	u9wJ4xubncP4nZ81Por6RNydOzyzxh1f
+macro	4nbuGRA16kuoTVwk3oX0HkC6Ok7HPzSt
+finessing	kdt5gsPQWdzUjXei0GdsPVbfBAcRZ3m7
+.
+.
+.
+
+The file contains a significantly long list of word/password pairs. So, in order to efficiently find the solution, we need to find the word "millionth" along with it's password pairing using the "grep" command
+
+## Solution
+
+bandit7@bandit:~$ grep 'millionth' data.txt
+millionth	VR1ljMayci...
+
+## SOLUTION PASSWORD
+PASSWORD: VR1ljMayc...
