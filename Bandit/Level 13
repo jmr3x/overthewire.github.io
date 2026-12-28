@@ -1,0 +1,80 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 13
+
+## Level access
+
+ssh -p2220 bandit13@13.63.111.222
+Password:qQYQiHOBPR8zR61qxYqX45quvihF2uzk
+
+## Level Summary
+The password for the next level is stored in /etc/bandit_pass/bandit14 and can only be read by user bandit14. For this level, you don’t get the next password, but you get a private SSH key that can be used to log into the next level. Look at the commands that logged you into previous bandit levels, and find out how to use the key for this level.
+If you need help with this level: a hint file can be found in the home directory.
+Make sure to read the error messages as they are informative.
+
+## Reconnaissance
+Starting with the typical rec steps:
+
+bandit13@bandit:~$ ls
+HINT  sshkey.private
+
+Investigating 'HINT' we find:
+
+bandit13@bandit:~$ cat HINT
+If you have trouble with this level, note the following:
+
+1) As for all other levels, this level has a website with information:
+   https://overthewire.org/wargames/bandit/bandit14.html
+2) No, the level is not broken. To verify, see:
+   https://status.overthewire.org/
+3) The current version of OverTheWire prevents logging in from one
+   level to another via localhost. Log out, and see 1)
+4) If you get errors, read the error message on your screen.
+   We mean it!
+
+Investigating 'sshkey.private' we find:
+
+bandit13@bandit:~$ cat sshkey.private
+-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABlwAAAAdzc2gtcn
+NhAAAAAwEAAQAAAYEAuCCoxSR6xDCnsm98kqan1x1JF3mfZ6kZa+BoAHetQ/91F4EKTfmE
+E+Xs8yVgLhn1YL0TvyVswMzy33OeFJV/KEzef54V8yZo7jFcx+pQlOF6+BFRy+wsyLASV5
+XxD/AtafdbVfLZFGTLC53kOFfT0VxokFmnTlIwRyxRJuNAWP9+fkAtbnfqkkixWqg0ZaLr
+1fICYam6vb6ilmNfuiGHZyQNHeTkOKZgAaMnQW6bYlRjnkxsNNxk1pj0sT3MUQdLrPCdyh
+.
+.
+.
+-----END OPENSSH PRIVATE KEY-----
+
+Following the idea in the description of the level we find the following:
+
+bandit13@bandit:/etc/bandit_pass$ ls
+bandit0   bandit12  bandit16  bandit2   bandit23  bandit27  bandit30  bandit4  bandit8
+bandit1   bandit13  bandit17  bandit20  bandit24  bandit28  bandit31  bandit5  bandit9
+bandit10  bandit14  bandit18  bandit21  bandit25  bandit29  bandit32  bandit6
+bandit11  bandit15  bandit19  bandit22  bandit26  bandit3   bandit33  bandit7
+bandit13@bandit:/etc/bandit_pass$ cat bandit14
+cat: bandit14: Permission denied
+
+We can now ssh using the ‘-I’ switch along with the sshkey.private to pass through. Before we can do that we need to create a plain text file on our local machine and restrict access to the key file:
+
+jmr3x@jmr3x ~ % chmod 600 sshkey.private  
+
+Then we can login with the ‘-I’ switch to access bandit14:
+                                            
+jmr3x@jmr3x ~ % ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220 
+
+## Solution
+
+bandit14@bandit:/etc/bandit_pass$ ls
+bandit0   bandit12  bandit16  bandit2   bandit23  bandit27  bandit30  bandit4  bandit8
+bandit1   bandit13  bandit17  bandit20  bandit24  bandit28  bandit31  bandit5  bandit9
+bandit10  bandit14  bandit18  bandit21  bandit25  bandit29  bandit32  bandit6
+bandit11  bandit15  bandit19  bandit22  bandit26  bandit3   bandit33  bandit7
+bandit14@bandit:/etc/bandit_pass$ cat bandit14
+aaWecNkG4F...
+
+## SOLUTION PASSWORD
+PASSWORD: aaWecNkG4FhxJ...
