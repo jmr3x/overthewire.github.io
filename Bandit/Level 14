@@ -1,0 +1,32 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 14
+
+## Level access
+
+ssh -p2220 bandit14@13.63.111.222
+Password:aaWecNkG4...
+
+## Level Summary
+The password for the next level can be retrieved by submitting the password of the current level to port 30000 on localhost.
+
+## Reconnaissance
+Localhost has the IP address of 127.0.0.1. We can use it to access devices on the same network. Since we will be submitting the password we found for this current level over the local network, we will use ’nc’ or ‘netcat’ to allow us to write data over a network connection.
+
+First, let’s retrieve the password that we need to pass to port 30000:
+
+bandit14@bandit:/$ cat /etc/bandit_pass/bandit14
+aaWecNkG4Fh...
+
+## Solution
+Then, we can finish by submitting the password:
+
+bandit14@bandit:/$ nc localhost 30000
+aaWecNkG4Fh...
+Correct!
+pbLYuZtTg4Mg...
+
+## SOLUTION PASSWORD
+PASSWORD:pbLYuZtTg4Mg...
