@@ -1,0 +1,56 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 17
+
+## Level access
+
+Create a private key using the openssh key from level 16, and name it ‘private_key’ in your local folder. Then, reduce permissions using ‘chmod’:
+
+local@local ~ % chmod 600 private_key
+
+Then, you can pass the private key using the ‘-i’ option in the secure shell:
+
+ssh —i private_key bandit17@13.63.111.222 -p2220
+
+## Level Summary
+There are 2 files in the homedirectory: passwords.old and passwords.new. The password for the next level is in passwords.new and is the only line that has been changed between passwords.old and passwords.new
+
+NOTE: if you have solved this level and see ‘Byebye!’ when trying to log into bandit18, this is related to the next level, bandit19
+
+## Reconnaissance
+Let's start by finding the two files mentioned above as well as take a peak inside each to see what we're working with:
+
+bandit17@bandit:~$ ls
+passwords.new  passwords.old
+
+bandit17@bandit:~$ cat passwords.new
+65SO7QFo7GCIMpdgNnNIB1xXtXfInG4U
+RfPuov2I1dMGjjXhLv8rAmrfMEdGO9pG
+EBxCqemY36QrI4HELe2QSL0RVsirM3ya
+QN4Gxo1hGAjH08EkIZj3qHmjRQiPtcAB
+.
+.
+.
+
+bandit17@bandit:~$ cat passwords.old
+65SO7QFo7GCIMpdgNnNIB1xXtXfInG4U
+RfPuov2I1dMGjjXhLv8rAmrfMEdGO9pG
+EBxCqemY36QrI4HELe2QSL0RVsirM3ya
+QN4Gxo1hGAjH08EkIZj3qHmjRQiPtcAB
+.
+.
+.
+
+Clearly, we need to use the 'diff' command to find the one difference between the two files:
+
+## Solution
+bandit17@bandit:~$ diff passwords.old passwords.new
+42c42
+< pmTDnZLl0kLXTAU71zRbREj4tnzETcSP
+---
+> OQxXZjELndr9...
+
+## SOLUTION PASSWORD
+PASSWORD: OQxXZjELndr9...
