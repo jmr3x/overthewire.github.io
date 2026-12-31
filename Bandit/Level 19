@@ -1,0 +1,49 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 19
+
+## Level access
+
+ssh -p2220 bandit19@13.63.111.222
+Password:KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI
+
+## Level Summary
+To gain access to the next level, you should use the setuid binary in the homedirectory. Execute it without arguments to find out how to use it. The password for this level can be found in the usual place (/etc/bandit_pass), after you have used the setuid binary.
+
+## Reconnaissance
+Let's start by investigating what we have available to us:
+
+bandit19@bandit:~$ ls
+bandit20-do
+
+We know that we need to first use the setuid found here, so let's first check ownership. Once we know ownership, we will be able to (in this case) perform the specified task of accessing the password file for Bandit20:
+
+bandit19@bandit:~$ ls -l bandit20-do
+-rwsr-x--- 1 bandit20 bandit19 14880 Oct 25 13:37 bandit20-do
+
+bandit19@bandit:~$ ls -la
+total 36
+drwxr-xr-x   2 root     root      4096 Oct 25 13:37 .
+drwxr-xr-x 150 root     root      4096 Oct 25 13:40 ..
+-rw-r--r--   1 root     root       220 Feb 13  2026 .bash_logout
+-rw-r--r--   1 root     root      3851 Oct 25 13:21 .bashrc
+-rw-r--r--   1 root     root       807 Feb 13  2026 .profile
+-rwsr-x---   1 bandit20 bandit19 14880 Oct 25 13:37 bandit20-do
+
+With this we see that bandit2-do setuid is owned by user bandit20 and group bandit19. This will allow us to directly access the bandit20 password file.
+
+## Solution
+To make crystal clear the user of the setuid, we get:
+
+bandit19@bandit:~$ ./bandit20-do whoami
+bandit20
+
+Now, let's access the password file found at /etc/bandit_pass/bandit20:
+
+bandit19@bandit:~$ ./bandit20-do cat /etc/bandit_pass/bandit20
+4pIjcunZ0fK2...
+
+## SOLUTION PASSWORD
+PASSWORD: 4pIjcunZ0fK2v...
