@@ -1,0 +1,56 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 20
+
+## Level access
+
+ssh -p2220 bandit20@13.63.111.222
+Password:4pIjcunZ0fK2vm...
+
+## Level Summary
+There is a setuid binary in the homedirectory that does the following: it makes a connection to localhost on the port you specify as a commandline argument. It then reads a line of text from the connection and compares it to the password in the previous level (bandit20). If the password is correct, it will transmit the password for the next level (bandit21).
+
+NOTE: Try connecting to your own network daemon to see if it works as you think
+
+## Reconnaissance
+Let's start with our usual investigation of assets:
+
+bandit20@bandit:~$ ls
+suconnect
+
+We have a setuid binary with the same rwsr-x information as the previous level with bandit21 being the user owner and bandit20 being the group owner:
+
+bandit20@bandit:~$ ls -la
+total 36
+drwxr-xr-x   2 root     root      4096 Oct 25 13:37 .
+drwxr-xr-x 150 root     root      4096 Oct 25 13:40 ..
+-rw-r--r--   1 root     root       220 Feb 13  2026 .bash_logout
+-rw-r--r--   1 root     root      3851 Oct 25 13:21 .bashrc
+-rw-r--r--   1 root     root       807 Feb 13  2026 .profile
+-rwsr-x---   1 bandit21 bandit20 15604 Oct 25 13:37 suconnect
+
+The instructions tell us that the binary will transmit the next password if the text sent to a specified port matches the previous level password. This means that we need to specify a listening local port within Bandit:
+
+To start a listener on a port within Bandit, we offer the following command:
+bandit20@bandit:~$ echo 4pIjcunZ0fK2v... | nc -l -p6969
+
+the '-l' specifies local host, the '-p6969' specifies port 6969, and the "|" passes the previous password to that port.
+
+Now, in a new shell, we can execute the setuid binary while logged into user bandit20:
+
+bandit20@bandit:~$ ./suconnect 6969
+Read: 4pIjcunZ0fK2vmp3...
+Password matches, sending next password
+
+## Solution
+Since the passwords matched, we will get the following transmission on the first shell:
+
+bandit20@bandit:~$ echo 4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA | nc -l -p6969
+bW9kBv5WC3P4y...
+
+Hence, we have our new password!
+
+## SOLUTION PASSWORD
+PASSWORD: bW9kBv5WC3P4y...
