@@ -1,0 +1,64 @@
+# Write-Ups
+
+Notes, methodology, and challenge solutions.
+
+## Level 22
+
+## Level access
+
+ssh -p2220 bandit22@13.63.111.222
+Password:RYVux2rHEm9...
+
+## Level Summary
+A program is running automatically at regular intervals from cron, the time-based job scheduler. Look in /etc/cron.d/ for the configuration and see what command is being executed.
+
+NOTE: Looking at shell scripts written by other people is a very useful skill. The script for this level is intentionally made easy to read. If you are having problems understanding what it does, try executing it to see the debug information it prints.
+
+## Reconnaissance
+This level is similar to Level 21 with the twist of defining variables found within a specific cronjob in /etc/cron.d/. Let's take a look at available jobs:
+
+bandit22@bandit:~$ ls -la /etc/cron.d
+total 56
+drwxr-xr-x   2 root root  4096 Oct 26 15:53 .
+drwxr-xr-x 128 root root 12288 Dec  7 11:02 ..
+-rw-r--r--   1 root root   102 Nov  5  2025 .placeholder
+-r--r-----   1 root root    47 Oct 25 13:37 behemoth4_cleanup
+-rw-r--r--   1 root root   127 Oct 26 15:53 clean_tmp
+-rw-r--r--   1 root root   120 Oct 25 13:37 cronjob_bandit22
+-rw-r--r--   1 root root   122 Oct 25 13:37 cronjob_bandit23
+-rw-r--r--   1 root root   120 Oct 25 13:37 cronjob_bandit24
+-rw-r--r--   1 root root   188 Feb 13  2026 e2scrub_all
+-r--r-----   1 root root    48 Oct 25 13:39 leviathan5_cleanup
+-rw-------   1 root root   138 Oct 25 13:39 manpage3_resetpw_job
+-rwx------   1 root root    52 Oct 25 13:41 otw-tmp-dir
+
+Since we worked with 'cronjob_bandit22' in the previous level, it's obvious that we need to inspect 'cronjob_bandit23':
+
+bandit22@bandit:/etc/cron.d$ cronjob_bandit23.sh -l
+Copying passwordfile /etc/bandit_pass/bandit22 to /tmp/8169b67bd894ddbb4412f91573b38db3
+
+Similarly, we can just inspect the actual cronjob to read the shell scripts to determine what it is that the job is actually doing:
+
+bandit22@bandit:/usr/bin$ cat cronjob_bandit23.sh
+#!/bin/bash
+
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+
+We can see that the job is moving a password for a specific user into a tmp file specified by the '-d' and '-f 1' options. So, we need to simply change the variable '$myname' to be the name of the user for whom we are trying to grab a password (user bandit23):
+
+bandit22@bandit:/etc/cron.d$ echo I am user bandit23 | md5sum | cut -d ' ' -f 1
+8ca319486bfbbc3663ea0fbe81326349
+
+## Solution
+To get the final password, we only need to examine the tmp file:
+
+bandit22@bandit:/etc/cron.d$ cat /tmp/8ca319486bfbbc3663ea0fbe81326349
+gKXDTAXnIz3O...
+
+## SOLUTION PASSWORD
+PASSWORD: gKXDTAXnIz3OBxi...
